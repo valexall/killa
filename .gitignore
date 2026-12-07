@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos virtuales
+env/
+venv/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Cachés y resultados de herramientas
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+runs/
+wandb/
+
+# Datasets, modelos y artefactos generados
+/data/
+/artifacts/
+/inference_graph/
+*.pt
+*.weights
+
+# Salidas generadas en la raíz
+/mascara_bache.png
+/resultado_maskrcnn.jpg
+/test.mp4
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
