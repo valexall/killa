@@ -1,0 +1,598 @@
+%Version 3.1 December 2024
+% See section 11 of the User Manual for version history
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
+
+%%=======================================================%%
+%% to print line numbers in the margin use lineno option %%
+%%=======================================================%%
+
+%%\documentclass[lineno,pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%=========================================================================================%%
+%% the documentclass is set to pdflatex as default. You can delete it if not appropriate.  %%
+%%=========================================================================================%%
+
+%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove Numbered in the optional parenthesis. 
+%%The option is available for: sn-basic.bst, sn-chicago.bst%  
+ 
+%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
+%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+%%\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}% Vancouver Numbered Reference Style
+%%\documentclass[pdflatex,sn-vancouver-ay]{sn-jnl}% Vancouver Author Year Reference Style
+%%\documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style
+%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
+
+%%%% Standard Packages
+%%<additional latex packages if required can be included here>
+
+\usepackage{graphicx}%
+\usepackage{float}% fija las figuras del EDA junto a su explicación
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+%%%%
+
+%%%%%=============================================================================%%%%
+%%%%  Remarks: This template is provided to aid authors with the preparation
+%%%%  of original research articles intended for submission to journals published 
+%%%%  by Springer Nature. The guidance has been prepared in partnership with 
+%%%%  production teams to conform to Springer Nature technical requirements. 
+%%%%  Editorial and presentation requirements differ among journal portfolios and 
+%%%%  research disciplines. You may find sections in this template are irrelevant 
+%%%%  to your work and are empowered to omit any such section if allowed by the 
+%%%%  journal you intend to submit to. The submission guidelines and policies 
+%%%%  of the journal take precedence. A detailed User Manual is available in the 
+%%%%  template package for technical guidance.
+%%%%%=============================================================================%%%%
+
+%% as per the requirement new theorem styles can be included as shown below
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{proposition}[theorem]{Proposition}% 
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+
+\begin{document}
+
+\title[Article Title]{Article Title}
+
+%%=============================================================%%
+%% GivenName	-> \fnm{Joergen W.}
+%% Particle	-> \spfx{van der} -> surname prefix
+%% FamilyName	-> \sur{Ploeg}
+%% Suffix	-> \sfx{IV}
+%% \author*[1,2]{\fnm{Joergen W.} \spfx{van der} \sur{Ploeg} 
+%%  \sfx{IV}}\email{iauthor@gmail.com}
+%%=============================================================%%
+
+\author*[1,2]{\fnm{Valentin} \sur{Arenaza Ccaccya}}\email{iauthor@gmail.com}
+
+\author[2,3]{\fnm{Yerymay} \sur{Rayme Pimentel}}\email{iiauthor@gmail.com}
+\equalcont{These authors contributed equally to this work.}
+
+\author[1,2]{\fnm{Third} \sur{Author}}\email{iiiauthor@gmail.com}
+\equalcont{These authors contributed equally to this work.}
+
+\affil*[1]{\orgdiv{Department}, \orgname{Organization}, \orgaddress{\street{Street}, \city{City}, \postcode{100190}, \state{State}, \country{Country}}}
+
+\affil[2]{\orgdiv{Department}, \orgname{Organization}, \orgaddress{\street{Street}, \city{City}, \postcode{10587}, \state{State}, \country{Country}}}
+
+\affil[3]{\orgdiv{Department}, \orgname{Organization}, \orgaddress{\street{Street}, \city{City}, \postcode{610101}, \state{State}, \country{Country}}}
+
+%%==================================%%
+%% Sample for unstructured abstract %%
+%%==================================%%
+
+\abstract{The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. Authors are advised to check the author instructions for the journal they are submitting to for word limits and if structural elements like subheadings, citations, or equations are permitted.}
+
+%%================================%%
+%% Sample for structured abstract %%
+%%================================%%
+
+% \abstract{\textbf{Purpose:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Methods:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Results:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
+
+\keywords{keyword1, Keyword2, Keyword3, Keyword4}
+
+%%\pacs[JEL Classification]{D8, H51}
+
+%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
+
+\maketitle
+
+\section{Introduction}\label{sec1}
+
+%\subsection{Problema}
+El deterioro de las vías urbanas, manifestado en grietas y baches, reduce la seguridad
+y la durabilidad del pavimento y obliga a las municipalidades a inspeccionar
+periódicamente sus redes viales. Esa inspección se realiza tradicionalmente de forma
+manual, lo que resulta costoso, lento y subjetivo \cite{Abdelwahed_2025,Yuan_2024,Chakurkar_2023,Kaveh_2024}.
+Los métodos de visión por computadora y aprendizaje profundo han demostrado ser una
+alternativa eficaz para automatizar esta tarea \cite{Botezatu_2024}. No obstante, esos
+modelos se entrenan con grandes datasets internacionales como RDD2022 ---47\,420 imágenes
+de seis países y más de 55\,000 instancias de daño \cite{Arya_2022}--- o RDD2018, del que
+solo 9\,053 de las 163\,664 imágenes recolectadas quedaron etiquetadas \cite{Maeda_2018}.
+Un buen desempeño sobre imágenes de otros países no garantiza el mismo rendimiento en una
+ciudad distinta: \cite{Arya_2020_arxiv} evidencia que un modelo entrenado en Japón apenas
+conserva capacidad de detección al evaluarse en India (F1 de 0.024 a 0.051 en la categoría
+D00), un resultado que los propios autores califican de \emph{abysmal}, y \cite{Hou_2024}
+cuantifica la brecha de distribución entre escenarios (\emph{cross-scenario distribution
+gap}) al trasladar un modelo a un país que no se vio durante el entrenamiento. En Abancay
+las calles carecen de un conjunto de imágenes etiquetadas propio, de modo que se desconoce
+en qué medida los modelos entrenados con datos internacionales son capaces de detectar los
+daños locales.
+
+%Contexto
+Para estudiar la detección automática de baches se empleará el conjunto público
+\textit{baches-carreteras}, distribuido en Hugging Face por Duranishhh. Según su ficha,
+contiene 4\,719 imágenes de calles y carreteras con 7\,340 baches anotados mediante
+cajas delimitadoras y una única clase, identificada como \texttt{0}: bache
+\cite{Duranishhh_Baches}. Esta distribución reorganiza las imágenes y etiquetas del
+repositorio de Bisman-Singh-Dev y ofrece particiones de entrenamiento, validación y
+prueba \cite{Duranishhh_Baches,Bisman_Pothole_2026}. En el contexto de Abancay, este
+recurso se utilizará como fuente externa de imágenes anotadas, cuyo aprovechamiento
+mediante aprendizaje por transferencia deberá evaluarse con datos locales. La
+disponibilidad de un conjunto externo no garantiza el desempeño en otro entorno urbano,
+debido a las diferencias entre los dominios de entrenamiento y aplicación
+\cite{Hou_2024}. La Sección~\ref{sec:estado_arte} presenta los antecedentes sobre
+arquitecturas de detección y transferencia entre dominios que sustentan este análisis.
+
+%objetivos
+El objetivo general es evaluar el desempeño de un modelo de aprendizaje profundo
+entrenado con el conjunto externo \textit{baches-carreteras} \cite{Duranishhh_Baches}
+para detectar baches en las vías urbanas de Abancay, mediante su evaluación sobre un
+conjunto de imágenes locales anotadas.
+Los objetivos específicos son: (i) explorar y preparar el conjunto externo
+\textit{baches-carreteras} \cite{Duranishhh_Baches} para la detección de la clase bache,
+revisando las anotaciones y los duplicados entre sus particiones; (ii) entrenar un modelo
+de detección de objetos con los datos externos y seleccionar sus pesos mediante la
+partición de validación de ese mismo conjunto; (iii) conformar un conjunto de imágenes
+de las vías urbanas de Abancay con baches anotados mediante cajas delimitadoras,
+reservado para la evaluación del modelo; y (iv) cuantificar el desempeño del modelo en
+el conjunto local mediante precisión, recall, mAP50 y mAP50-95, y analizar sus falsos
+positivos y falsos negativos.
+
+%\subsection{Justificación}
+Esta investigación se justifica por la necesidad de comprobar si un modelo entrenado
+con imágenes externas puede detectar baches en las vías urbanas de Abancay. La literatura
+documenta que las diferencias entre los escenarios de entrenamiento y aplicación pueden
+reducir el desempeño de los detectores de daños viales \cite{Hou_2024}. El conjunto
+\textit{baches-carreteras} permite aprovechar imágenes previamente anotadas para el
+entrenamiento \cite{Duranishhh_Baches}, pero su disponibilidad no demuestra que el modelo
+sea adecuado para el entorno local. Por ello, se propone reservar las imágenes anotadas
+de Abancay para una evaluación independiente del entrenamiento y de la selección de
+pesos. El aporte previsto consiste en obtener evidencia sobre el desempeño local e
+identificar los falsos positivos y falsos negativos del modelo.
+
+Desde una perspectiva práctica, la visión por computadora ofrece alternativas para
+automatizar la identificación de daños viales \cite{Botezatu_2024}. Evaluar esta
+posibilidad en Abancay permitirá examinar su utilidad potencial como apoyo a la
+inspección de baches. Los resultados podrán orientar decisiones posteriores sobre la
+recopilación de más imágenes o la adaptación del modelo. La utilidad operativa y los
+beneficios para el mantenimiento vial deberán comprobarse en estudios posteriores.
+
+
+\section{Estado del arte}\label{sec:estado_arte}
+
+% Conjuntos de datos y alcance de las anotaciones
+La investigación sobre detección de baches se ha desarrollado, en parte, dentro de
+la detección conjunta de distintos daños del pavimento. Maeda et al.
+\cite{Maeda_2018} aportaron imágenes capturadas con teléfonos inteligentes y
+anotaciones de varias categorías, mientras que los retos analizados por Arya et al.
+\cite{Arya_2020_ieee,Arya_2022} ampliaron la evaluación a conjuntos multinacionales.
+Estos antecedentes permiten estudiar baches junto con grietas, pero una métrica
+promediada entre categorías no describe por sí sola el desempeño específico sobre
+baches. Por ello, la taxonomía y el nivel de agregación de las métricas deben
+considerarse al interpretar sus resultados.
+
+% Arquitecturas y aplicación a la inspección
+Los detectores de una y dos etapas ofrecen alternativas para localizar daños
+mediante cajas delimitadoras. Vishwakarma y Vennelakanti \cite{Vishwakarma_2020}
+compararon YOLOv5 y Faster R-CNN sobre los datos del reto de 2020, abordando la
+selección de arquitectura y su ajuste. Pham y Nguyen \cite{Pham_2023}, además de
+comparar detectores sobre un conjunto común, incorporaron YOLOv5 a una herramienta
+de inspección; Shakhovska et al. \cite{Shakhovska_2024} extendieron la aplicación
+al reconocimiento de baches y grietas en video mediante preprocesamiento y redes
+neuronales. Así, unos trabajos priorizan la comparación de modelos y otros su
+integración en flujos de inspección. La evidencia de funcionamiento en esos flujos
+queda circunscrita a los datos y condiciones evaluados.
+
+% Mejoras de YOLO: eficiencia y representación de características
+Las mejoras de YOLO para el pavimento se concentran en la representación de
+características y el costo computacional. Zeng y Zhong \cite{Zeng_2024} combinaron
+atención y una cabeza de detección ligera en YOLOv8-PD, mientras que Jiang
+\cite{Jiang_2024} incorporó atención deformable y una estructura ligera para
+sistemas embebidos. Li et al. \cite{Li_2024} integraron atención, convoluciones
+fantasma e interpolación bilineal en RDD-YOLO. Estas propuestas modifican componentes
+del detector para mejorar su desempeño y eficiencia; su evaluación multiclase exige
+examinar también los resultados por categoría antes de atribuir las mejoras a la
+detección de baches.
+
+% Resultados específicos y dificultades de los baches
+La evaluación por clase revela limitaciones que pueden quedar ocultas en el promedio
+global. En YOLOv8-PD, Zeng y Zhong \cite{Zeng_2024} reportaron 70.6\% de
+mAP@0.5 global y 53.1\% para la categoría de baches (D40), sobre una selección
+de 10\,000 imágenes de RDD2022 dividida en 8\,000 de entrenamiento y 2\,000 de
+validación. Los autores mostraron omisiones en escenas con baches pequeños o
+múltiples. Frente a esa dificultad, Wu et al. \cite{Wu_2025} propusieron extracción
+y fusión de características a distintas escalas para daños pequeños. Ambos trabajos
+señalan la relevancia de la escala del objeto, aunque sus resultados proceden de
+protocolos distintos y no establecen una comparación directa entre modelos.
+
+% Calidad de los datos y límites de la evaluación
+Los conjuntos dedicados a baches permiten estudiar una tarea más acotada que los
+retos multiclase, pero también presentan limitaciones de evaluación. La distribución
+\textit{baches-carreteras} reorganiza las imágenes y etiquetas del repositorio de
+Bisman-Singh-Dev sin modificar su contenido
+\cite{Duranishhh_Baches,Bisman_Pothole_2026}. Su ficha documenta escasez de imágenes
+sin baches anotados y presencia de copias exactas o casi duplicadas entre
+entrenamiento y prueba \cite{Duranishhh_Baches}. La primera característica limita
+la representación de escenas negativas; la segunda impide asumir independencia
+por escena únicamente porque existan particiones separadas. En consecuencia, la
+interpretación de las métricas requiere atender tanto a la composición de los datos
+como al modelo empleado.
+
+% Evidencia de evaluación fuera del escenario de entrenamiento
+La evaluación en otros conjuntos y la aplicación de un modelo a un entorno nuevo
+aportan evidencias diferentes. Arya et al. \cite{Arya_2021} estudiaron combinaciones
+de datos de distintos países para analizar la reutilización de modelos de detección
+vial. Hou et al. \cite{Hou_2024} abordaron los cambios de perspectiva y fondo
+mediante adaptación durante la inferencia, sin requerir nuevas anotaciones para
+ese proceso. Por otra parte, la evaluación adicional de Wu et al. \cite{Wu_2025}
+en RDD2022 incluyó entrenamiento con ese conjunto. Este último protocolo comprueba
+el comportamiento de la arquitectura con otros datos, pero no equivale a evaluar
+sin reajuste un modelo entrenado en un conjunto externo. Esta distinción es
+necesaria al valorar la evidencia sobre su aplicación en una ciudad diferente.
+
+% Síntesis de limitaciones y aporte situado del estudio
+La literatura revisada muestra avances en detección e integración en herramientas
+de inspección, pero también documenta omisiones de baches y dependencia de las
+condiciones de evaluación \cite{Pham_2023,Zeng_2024,Hou_2024}. Las mejoras globales
+en conjuntos multiclase y las pruebas efectuadas tras reentrenar no permiten inferir
+por sí solas el rendimiento de un detector de baches en Abancay. En ese contexto,
+el aporte planteado por este estudio es obtener evidencia sobre la detección de
+baches en imágenes locales mediante un modelo entrenado con datos externos.
+La evaluación local prevista permitirá examinar sus aciertos y errores como apoyo
+a la inspección vial.
+
+
+
+
+
+\section{Metodología}\label{sec2}
+
+El estudio se organizó mediante una adaptación de CRISP-ML(Q), un marco para el
+desarrollo de aplicaciones de aprendizaje automático con aseguramiento de la calidad
+\cite{Studer_2021}. Para la exposición del procedimiento, su primera fase se dividió
+en Entendimiento del negocio y Análisis exploratorio de datos (EDA), presentados en
+las Secciones~\ref{subsec:negocio} y~\ref{subsec:eda}, respectivamente. Esta separación
+permitió distinguir el objetivo de aplicación de la caracterización de los datos
+disponibles.
+
+\subsection{Entendimiento del negocio}\label{subsec:negocio}
+
+El estudio se orientó a apoyar la inspección de baches en las vías urbanas de
+Abancay, conforme al objetivo de la Sección~\ref{sec1}. La tarea consistió en
+localizar baches mediante cajas delimitadoras y puntuaciones de confianza,
+utilizando la única clase del conjunto externo \textit{baches-carreteras}
+\cite{Duranishhh_Baches}. El alcance comprendió la detección en imágenes, sin
+estimar la profundidad ni la severidad del daño.
+
+Se distinguieron la prueba con datos externos y la evaluación prevista con imágenes
+locales, reservadas para evaluar el modelo sin intervenir en su entrenamiento ni
+en la selección de pesos. La validación cuantitativa en Abancay permaneció
+pendiente; el cuaderno solo incluyó un ejemplo cualitativo de inferencia local.
+La aceptación como apoyo a la inspección requiere completar
+[[DATO: valores mínimos aceptables de las métricas y condiciones de uso para la
+evaluación local]].
+
+\subsection{Análisis exploratorio de datos (EDA)}\label{subsec:eda}
+
+El EDA se realizó en \texttt{killa.ipynb} sobre \textit{baches-carreteras},
+distribuido en Hugging Face por Duranishhh a partir del repositorio de
+Bisman-Singh-Dev \cite{Duranishhh_Baches,Bisman_Pothole_2026}. Se registraron
+4\,719 imágenes y 7\,340 baches de una única clase, con cajas delimitadoras y
+etiquetas YOLO; la Tabla~\ref{tab:eda_inventario} resume las particiones originales
+antes de la depuración. La ficha señala una mezcla de imágenes reales y sintéticas
+cuya procedencia y licencia individual no están documentadas
+\cite{Duranishhh_Baches}. Para reproducir el inventario falta registrar
+[[DATO: revisión del dataset de Hugging Face y fecha de descarga]].
+
+\begin{table}[htbp]
+\centering
+\caption{Inventario del conjunto externo antes de la depuración}
+\label{tab:eda_inventario}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Partición & Imágenes & Baches anotados & Sin baches anotados \\
+\midrule
+Entrenamiento & 3\,281 & 5\,353 & 18 \\
+Validación    & 720    & 993    & 2  \\
+Prueba        & 718    & 994    & 2  \\
+\midrule
+Total         & 4\,719 & 7\,340 & 22 \\
+\botrule
+\end{tabular}
+\end{table}
+
+La Fig.~\ref{fig:eda_distribucion} muestra el predominio de imágenes con un solo
+bache, mientras que solo 22 imágenes (0.47\%) carecieron de baches anotados.
+Esta escasez de ejemplos negativos requiere incluir escenas sin baches en la
+evaluación local para examinar los falsos positivos.
+
+\begin{figure}[H]
+\centering
+% Se ocultan los títulos internos del gráfico; los archivos originales se conservan.
+\includegraphics[trim=0 0 0 18bp,clip,width=\linewidth]{figures/eda_distribucion.png}
+\par\smallskip
+\makebox[0.5\linewidth]{\small (a)}%
+\makebox[0.5\linewidth]{\small (b)}
+\caption{Distribución original del conjunto externo: (a) imágenes por partición y (b) número de baches anotados por imagen, agrupando los casos de cinco o más}
+\label{fig:eda_distribucion}
+\end{figure}
+
+Se identificaron 118 resoluciones distintas; 4\,054 imágenes (85.91\%) midieron
+640\,$\times$\,640 píxeles, como muestra la Fig.~\ref{fig:eda_resoluciones}.
+Esta heterogeneidad motivó la preparación de una entrada común
+de ese tamaño.
+
+\begin{figure}[H]
+\centering
+\includegraphics[trim=0 0 0 18bp,clip,width=\linewidth]{figures/eda_resoluciones.png}
+\caption{Frecuencia de las seis resoluciones más comunes y agrupación de las restantes antes de la depuración}
+\label{fig:eda_resoluciones}
+\end{figure}
+
+El ancho y el alto de las cajas se expresaron como porcentajes de las dimensiones
+de cada imagen para comparar su escala entre resoluciones.
+La Fig.~\ref{fig:eda_cajas} muestra esa variación junto con un ejemplo que permite
+revisar visualmente la ubicación de la anotación.
+
+\begin{figure}[H]
+\centering
+\includegraphics[trim=0 0 0 18bp,clip,width=\linewidth]{figures/eda_cajas_anotacion.png}
+\par\smallskip
+\makebox[0.5\linewidth]{\small (a)}%
+\makebox[0.5\linewidth]{\small (b)}
+\caption{Cajas delimitadoras: (a) ancho y alto relativos a la imagen y (b) ejemplo de entrenamiento con un bache señalado mediante una caja amarilla \cite{Duranishhh_Baches}}
+\label{fig:eda_cajas}
+\end{figure}
+
+Los controles de existencia de archivos, conteo de etiquetas y geometría de las
+cajas de los metadatos no registraron errores. La comparación SHA-256 detectó dos
+grupos de duplicados exactos entre particiones y motivó excluir dos copias de
+entrenamiento, que quedó con 3\,279 imágenes. La ficha también advierte sobre
+imágenes casi duplicadas, por lo que esta depuración no garantiza independencia
+por escena \cite{Duranishhh_Baches}. La comparación con el dominio local requiere
+completar [[DATO: inventario de imágenes y baches de Abancay, vías, fechas y
+dispositivo de captura, resoluciones y procedimiento de anotación]].
+
+\subsection{Ingeniería de datos}\label{subsec:ingenieria_datos}
+
+Se conservaron las particiones originales del conjunto y se aplicó la depuración
+por SHA-256 descrita en la Sección~\ref{subsec:eda}. Para excluir copias exactas
+entre particiones se dio prioridad a prueba, seguida de validación y entrenamiento;
+los conjuntos resultantes reunieron 718, 720 y 3\,279 imágenes, respectivamente.
+Las imágenes y sus etiquetas YOLO se copiaron sin modificar su contenido, conservando
+la clase \texttt{0}: bache \cite{Duranishhh_Baches}.
+Se generaron listas de archivos por partición y una configuración común que
+identificó sus rutas y la clase utilizada.
+
+La preparación de la entrada y el aumento de datos se configuraron durante el
+entrenamiento, después de establecer las particiones, con los parámetros de la
+Tabla~\ref{tab:ingenieria_datos}. Se fijó un tamaño de entrada de
+640\,$\times$\,640 píxeles y se configuraron transformaciones geométricas y de
+color sobre las imágenes de entrenamiento. La función independiente de
+redimensionado con relleno del cuaderno se utilizó únicamente para visualizar un
+ejemplo; los archivos exportados conservaron sus dimensiones originales.
+La depuración se limitó a duplicados exactos, por lo que permaneció pendiente el
+control de imágenes casi duplicadas entre particiones.
+
+% La clase sn-jnl envuelve las tablas en threeparttable; evitar [H] aquí.
+\begin{table}[htbp]
+\centering
+\caption{Configuración de entrada y aumento de datos registrada en el entrenamiento con Ultralytics 8.4.208}
+\label{tab:ingenieria_datos}
+\begin{tabular}{@{}p{0.28\linewidth}p{0.65\linewidth}@{}}
+\toprule
+Operación & Configuración \\
+\midrule
+Tamaño de entrada & \texttt{imgsz=640} \\
+Rotación & Hasta $\pm5^{\circ}$ (\texttt{degrees=5.0}) \\
+Traslación y escala & \texttt{translate=0.1}; \texttt{scale=0.5} \\
+Volteo & Horizontal: \texttt{fliplr=0.5}; vertical: \texttt{flipud=0.0} \\
+Variación de color & Tono: \texttt{hsv\_h=0.015}; saturación: \texttt{hsv\_s=0.7}; brillo: \texttt{hsv\_v=0.4} \\
+Composición de imágenes & \texttt{mosaic=1.0}; cierre programado mediante \texttt{close\_mosaic=10} sobre 50 épocas previstas \\
+\botrule
+\end{tabular}
+\end{table}
+
+\subsection{Ingeniería del modelo}\label{subsec:ingenieria_modelo}
+
+Se utilizó YOLO26s como base del detector KillaV1. La familia YOLO, del inglés
+\emph{You Only Look Once}, formuló la detección como la predicción conjunta de
+cajas y probabilidades de clase mediante una red aplicada a la imagen completa
+\cite{Redmon_2016}. YOLO26 combina un extractor de características, su fusión a
+distintas escalas y una cabeza de detección con ramas de asignación múltiple y
+uno a uno; esta última permite inferencia sin una etapa adicional de supresión
+de máximos. Además, utiliza regresión directa de cajas en lugar de la pérdida
+focal de distribución \cite{Jocher_2026}. En la implementación utilizada, las
+predicciones se obtienen a partir de tres escalas de características
+\cite{Ultralytics_2026}.
+
+El entrenamiento se inició con los pesos preentrenados del archivo
+\texttt{yolo26s.pt} y se realizó ajuste fino (\emph{fine-tuning}) para la clase
+bache. La salida se adaptó de 80 clases a una y el registro del cuaderno confirmó
+la carga parcial de los pesos iniciales. KillaV1 corresponde al modelo ajustado
+para esta tarea; la procedencia
+exacta del archivo inicial requiere completar [[DATO: URL o repositorio de origen,
+revisión y huella SHA-256 de los pesos preentrenados utilizados]].
+
+Se configuró un máximo de 50 épocas y se utilizó la partición de validación para
+seleccionar los pesos, con parada temprana tras ocho épocas sin mejora de
+mAP@0.5:0.95, definida en la Sección~\ref{subsec:evaluacion}. La opción de
+optimizador automático seleccionó AdamW con tasa inicial de 0.002; la
+Tabla~\ref{tab:entrenamiento_killa} resume la configuración registrada.
+Los aumentos de datos fueron los de la Tabla~\ref{tab:ingenieria_datos} y las
+opciones restantes conservaron los valores de Ultralytics 8.4.208
+\cite{Ultralytics_2026}. Para completar la descripción del entorno falta registrar
+[[DATO: modelo de CPU, memoria RAM y versión del sistema operativo del equipo de
+entrenamiento]].
+
+\begin{table}[htbp]
+\centering
+\caption{Configuración del entrenamiento de KillaV1 registrada en el cuaderno}
+\label{tab:entrenamiento_killa}
+\begin{tabular}{@{}p{0.42\linewidth}p{0.51\linewidth}@{}}
+\toprule
+Elemento & Valor \\
+\midrule
+Modelo y clases & YOLO26s; una clase: bache \\
+Entrada & 640\,$\times$\,640 píxeles \\
+Épocas máximas y tamaño de lote & 50; 20 imágenes \\
+Optimizador seleccionado & AdamW, mediante \texttt{optimizer=auto} \\
+Tasa de aprendizaje inicial & 0.002 \\
+Decaimiento de pesos & Configurado: 0.001; efectivo en el grupo regularizado: 0.0009375 \\
+Factor final de tasa de aprendizaje & \texttt{lrf=0.01} \\
+Calentamiento & 3 épocas \\
+Parada temprana & 8 épocas sin mejora en validación \\
+Semilla y operaciones deterministas & 42; \texttt{deterministic=True} \\
+Procesos auxiliares de carga & \texttt{workers=0} \\
+GPU & NVIDIA GeForce RTX 4060 Laptop GPU \\
+Lenguaje y biblioteca de detección & Python 3.12.10; Ultralytics 8.4.208 \\
+Framework y soporte CUDA & PyTorch \texttt{2.14.1+cu126} \\
+\botrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluación del modelo}\label{subsec:evaluacion}
+
+\subsubsection{Métricas de evaluación}\label{subsubsec:metricas}
+
+Se utilizaron precisión, exhaustividad (\emph{recall}), mAP@0.5 y
+mAP@0.5:0.95. La correspondencia entre una predicción y una anotación se evaluó
+mediante la intersección sobre unión (IoU, del inglés \emph{intersection over
+union}), definida en la Ec.~\eqref{eq:killa_iou} \cite{Everingham_2010}:
+\begin{equation}
+\operatorname{IoU}(B_p,B_g)=
+\frac{\operatorname{area}(B_p\cap B_g)}
+     {\operatorname{area}(B_p\cup B_g)}.
+\label{eq:killa_iou}
+\end{equation}
+Aquí, $B_p$ es la caja predicha y $B_g$ la caja de referencia; el numerador
+representa el área de intersección y el denominador, el área de unión.
+Para cada umbral de IoU $\tau$, una detección se consideró verdadero positivo
+(TP) cuando coincidió con una anotación de su clase con
+$\operatorname{IoU}\geq\tau$, mediante un emparejamiento uno a uno.
+Las detecciones sin correspondencia se contaron como falsos positivos (FP) y las
+anotaciones sin detectar, como falsos negativos (FN) \cite{Ultralytics_2026}.
+
+La precisión $P$ mide la proporción de detecciones correctas y la exhaustividad
+$R$, la proporción de objetos de referencia detectados. Ambas se calcularon
+mediante la Ec.~\eqref{eq:killa_pr} \cite{Everingham_2010}:
+\begin{equation}
+P=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}},
+\qquad
+R=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}.
+\label{eq:killa_pr}
+\end{equation}
+Los términos TP, FP y FN corresponden a los conteos definidos anteriormente,
+para un mismo umbral de confianza y de IoU.
+
+La precisión promedio (AP, del inglés \emph{average precision}) resume la curva
+precisión--exhaustividad obtenida al variar la confianza. Para una clase $c$ y
+un umbral de IoU $\tau$, se expresa como el área de la
+Ec.~\eqref{eq:killa_ap}; en Ultralytics 8.4.208 se aproximó mediante integración
+trapezoidal sobre 101 puntos de exhaustividad \cite{Ultralytics_2026}:
+\begin{equation}
+\operatorname{AP}_{c}(\tau)=
+\int_0^1 \widetilde{P}_{c}(r;\tau)\,\mathrm{d}r.
+\label{eq:killa_ap}
+\end{equation}
+En esta expresión, $r$ representa la exhaustividad y
+$\widetilde{P}_{c}(r;\tau)$, la curva interpolada a partir de la envolvente de
+precisión para la clase $c$ al umbral $\tau$.
+
+La media de AP entre clases (mAP, del inglés \emph{mean average precision}) se
+reportó para IoU de 0.5 y para diez umbrales entre 0.5 y 0.95, separados por
+0.05, siguiendo la convención de COCO \cite{COCO_Evaluacion}.
+La Ec.~\eqref{eq:killa_map} define ambas medidas:
+\begin{equation}
+\begin{aligned}
+\operatorname{mAP}_{0.5}
+  &=\frac{1}{C}\sum_{c=1}^{C}\operatorname{AP}_{c}(0.5),\\
+\operatorname{mAP}_{0.5:0.95}
+  &=\frac{1}{10C}\sum_{j=0}^{9}\sum_{c=1}^{C}
+       \operatorname{AP}_{c}(0.5+0.05j).
+\end{aligned}
+\label{eq:killa_map}
+\end{equation}
+Aquí, $C$ es el número de clases, $c$ identifica cada clase y $j$ recorre los diez
+umbrales de IoU. En este estudio $C=1$, de modo que la media entre clases
+corresponde únicamente a bache. La implementación de la Ec.~\eqref{eq:killa_map}
+se tomó del evaluador de Ultralytics \cite{Ultralytics_2026}.
+
+\subsubsection{Protocolo de evaluación}\label{subsubsec:protocolo}
+
+Los pesos se seleccionaron por el mayor mAP@0.5:0.95 en las 720 imágenes de
+validación y se evaluaron posteriormente sobre las 718 imágenes de prueba
+externa, con 994 baches anotados. Se mantuvieron la entrada de
+640\,$\times$\,640 píxeles, el lote de 20 y la misma GPU; el evaluador conservó
+el filtro mínimo de confianza de 0.001 y el máximo de 300 detecciones por imagen
+de la versión utilizada \cite{Ultralytics_2026}. El cuaderno registró una corrida
+de entrenamiento y evaluación; la prueba externa se consideró exploratoria por
+la presencia documentada de imágenes casi duplicadas \cite{Duranishhh_Baches}.
+
+La precisión y la exhaustividad devueltas por el evaluador corresponden a IoU de
+0.5 y al punto que maximiza la curva suavizada de
+$F_1=2PR/(P+R)$ en el conjunto evaluado \cite{Ultralytics_2026}. Estos valores
+describen el compromiso entre ambas métricas y no fijan un umbral operativo para
+la aplicación local. La evaluación cuantitativa en Abancay permaneció pendiente;
+para realizarla se deberá fijar previamente ese umbral con la validación externa
+y examinar los falsos positivos y negativos frente a las anotaciones locales.
+
+
+\bibliography{sn-bibliography}
+\end{document}

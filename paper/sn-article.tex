@@ -1,0 +1,670 @@
+% Versión académica en español revisada el 7 de diciembre de 2026.
+% Plantilla Springer Nature, versión 3.1 (diciembre de 2024).
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+
+\addto\captionsspanish{%
+  \renewcommand{\abstractname}{Resumen}%
+  \renewcommand{\refname}{Referencias}%
+  \renewcommand{\figurename}{Fig.}%
+  \renewcommand{\tablename}{Tabla}%
+}
+\renewcommand{\keywordname}{Palabras clave}
+% Localización de nombres de autores sin modificar la clase editorial.
+\makeatletter
+\def\au@and{\ifnum\punctcount=2\ y\else\unskip, \advance\punctcount by -1 \fi}
+\makeatother
+\hypersetup{hypertexnames=false}
+\raggedbottom
+
+\begin{document}
+
+\title[KillaV1: detección de baches]{KillaV1: ajuste fino de YOLO26s para la detección de baches y exploración cualitativa en Abancay}
+
+\author{\fnm{Valentin} \sur{Arenaza Ccaccya}}
+\author{\fnm{Yerymay} \sur{Rayme Pimentel}}
+% TODO-DATO: Confirmar lista y orden de autores, grafía de los nombres,
+% afiliaciones, autor de correspondencia y correos. Se conservaron los dos
+% nombres existentes y se retiraron el tercer autor y las direcciones de ejemplo.
+% No se dispone de confirmación de contribuciones iguales.
+
+% Resumen provisional: actualizar cuando exista evaluación cuantitativa local.
+\abstract{La aplicación de detectores de baches entrenados con imágenes externas requiere evaluar su desempeño en el entorno de destino. Este estudio plantea determinar qué desempeño alcanza un detector al aplicarse a imágenes de las vías urbanas de Abancay, Perú, y presenta los resultados disponibles de su preparación y evaluación externa. Se obtuvo KillaV1 mediante ajuste fino de YOLO26s para una clase, utilizando el conjunto público baches-carreteras. El análisis exploratorio registró 4\,719 imágenes y 7\,340 baches anotados; tras excluir dos copias exactas compartidas entre particiones, se utilizaron 3\,279 imágenes de entrenamiento, 720 de validación y 718 de prueba. El entrenamiento completó 47 épocas y seleccionó los pesos de la época 39 mediante validación. En la prueba externa, con 994 baches anotados, se obtuvieron una precisión de 0.871, una exhaustividad de 0.810, una media de la precisión promedio (mAP) de 0.874 con intersección sobre unión (IoU) de 0.5 y de 0.585 al promediar diez umbrales de IoU de 0.5 a 0.95. La interpretación de estas cifras está limitada por la escasez de imágenes sin baches anotados y la presencia documentada de imágenes casi duplicadas entre particiones. Las inferencias locales en imágenes y video aportaron ejemplos cualitativos, pero no una medición del desempeño en Abancay. La evaluación externa constituye un resultado preliminar; la respuesta a la pregunta de transferencia al entorno local requiere completar una prueba cuantitativa independiente.}
+
+\keywords{detección de baches, visión por computadora, aprendizaje por transferencia, YOLO26, evaluación entre dominios, Abancay}
+
+\maketitle
+
+\section{Introducción}\label{sec1}
+
+La detección de baches en imágenes puede apoyar la inspección del pavimento al
+localizar daños mediante cajas delimitadoras. Las revisiones sobre detección
+vial describen el uso de visión por computadora y aprendizaje profundo como
+alternativas para automatizar parte de la inspección, cuya ejecución manual
+requiere tiempo y depende del criterio del inspector
+\cite{Abdelwahed_2025,Botezatu_2024}. Su utilidad en una ciudad concreta depende,
+sin embargo, de que las predicciones se evalúen con imágenes de sus vías y bajo
+condiciones pertinentes para la aplicación.
+
+El desempeño en el dominio de entrenamiento no basta para establecer ese
+comportamiento local. Arya et al. \cite{Arya_2020_arxiv} obtuvieron valores
+de $F_1$ entre 0.024 y 0.051 para grietas longitudinales de la categoría D00
+al evaluar en 1\,000 imágenes de India modelos entrenados con distintas
+cantidades de imágenes de Japón, con un umbral de intersección sobre unión
+de 0.5. Este resultado corresponde a grietas y no cuantifica la detección
+de baches, pero ilustra la dependencia del desempeño respecto del dominio.
+Hou et al. \cite{Hou_2024} estudiaron diferencias de fondo, perspectiva y
+condiciones ambientales entre escenarios de detección del pavimento. Estos
+antecedentes sustentan la necesidad de medir la transferencia, en lugar de
+inferirla de los resultados obtenidos con datos externos.
+
+La pregunta de este estudio es qué desempeño alcanza un detector entrenado
+con datos externos al aplicarse a imágenes de las vías urbanas de Abancay,
+Perú. Se utilizó el conjunto público \emph{baches-carreteras}, distribuido
+por Duranishhh a partir de imágenes y etiquetas del repositorio de
+Bisman-Singh-Dev \cite{Duranishhh_Baches,Bisman_Pothole_2026}. Esta fuente
+permitió entrenar un detector de una clase, aunque sus limitaciones de
+composición y separación entre particiones requieren una interpretación
+cautelosa de la evaluación externa.
+
+El objetivo general es evaluar la detección de baches en Abancay con un modelo
+entrenado en ese conjunto externo. Para ello, el estudio comprende la revisión
+y preparación de los datos, el ajuste fino de YOLO26s y la selección de pesos
+mediante validación externa. La contribución prevista es una evaluación
+cuantitativa local independiente, acompañada del análisis de falsos positivos
+y falsos negativos. En la versión actual se completaron la preparación, el
+entrenamiento y la prueba externa, además de inferencias locales cualitativas;
+la conformación del conjunto local anotado y su evaluación siguen pendientes.
+
+Esta evaluación permitiría determinar hasta qué punto las imágenes externas
+son suficientes para la detección en las vías estudiadas e identificar errores
+que orienten una eventual ampliación de datos. El alcance actual es
+experimental: la utilidad para la inspección vial deberá establecerse a partir
+de evidencia local antes de considerar una aplicación operativa.
+
+\section{Estado del arte}\label{sec:estado_arte}
+
+Los conjuntos de la serie \emph{Road Damage Dataset} (RDD) han permitido evaluar
+grietas y baches, aunque sus taxonomías y protocolos condicionan la lectura
+de los resultados. En RDD2018, Maeda et al. \cite{Maeda_2018} anotaron 9\,053 de las
+163\,664 imágenes capturadas con teléfonos inteligentes en Japón. Los retos
+analizados por Arya et al. \cite{Arya_2020_ieee,Arya_2022} ampliaron la
+evaluación a varios países; RDD2022 reunió 47\,420 imágenes de seis países
+y publicó más de 55\,000 anotaciones de daño para entrenamiento
+\cite{Arya_2024_RDD2022}. Estas colecciones
+aportan antecedentes de evaluación multiclase, pero una métrica global no
+describe por sí sola la detección de baches.
+
+La distinción entre tipos de daño también delimita la pertinencia de las
+revisiones. Yuan et al. \cite{Yuan_2024}, Chakurkar et al.
+\cite{Chakurkar_2023} y Kaveh y Alhajj \cite{Kaveh_2024} examinaron métodos
+y dificultades de detección de grietas en infraestructura civil. Sus análisis
+aportan contexto sobre el tratamiento visual del deterioro, pero los resultados
+para grietas no deben trasladarse directamente a baches, cuyas anotaciones
+y apariencia corresponden a otra categoría de detección.
+
+Los trabajos con detectores de una y dos etapas abordan tanto la selección
+de arquitectura como su integración en la inspección. Vishwakarma y
+Vennelakanti \cite{Vishwakarma_2020} compararon YOLOv5 y Faster R-CNN sobre
+los datos del reto de 2020. Pham y Nguyen \cite{Pham_2023} evaluaron
+detectores sobre un conjunto común e incorporaron YOLOv5 a una herramienta
+de inspección; Shakhovska et al. \cite{Shakhovska_2024} estudiaron el
+reconocimiento de baches y grietas en video mediante preprocesamiento y redes
+neuronales. La comparación de modelos y la integración en una herramienta
+son aportes distintos, y cada uno debe interpretarse según sus datos y
+condiciones de evaluación.
+
+Las modificaciones de YOLO para daños del pavimento se han dirigido a la
+representación de características y al costo computacional. Zeng y Zhong
+\cite{Zeng_2024} combinaron atención y una cabeza de detección ligera en
+YOLOv8-PD; Jiang \cite{Jiang_2024} incorporó atención deformable y una
+estructura ligera orientada a sistemas embebidos. Li et al. \cite{Li_2024}
+integraron atención, convoluciones fantasma e interpolación bilineal en
+RDD-YOLO. Estas propuestas modifican componentes del detector, por lo que
+difieren del ajuste fino de una arquitectura existente. Sus evaluaciones
+multiclase requieren examinar los resultados por categoría antes de atribuir
+las mejoras globales a la detección de baches.
+
+En YOLOv8-PD, Zeng y Zhong \cite{Zeng_2024} reportaron una mAP@0.5 global
+de 70.6\% y una precisión promedio (AP) de 53.1\% con IoU de 0.5 para baches (D40), sobre una selección
+de 10\,000 imágenes de RDD2022 dividida en 8\,000 de entrenamiento y
+2\,000 de validación. También mostraron omisiones en escenas con baches
+pequeños o múltiples. Wu et al. \cite{Wu_2025} abordaron la detección de
+daños pequeños mediante extracción y fusión de características a distintas
+escalas. Estos antecedentes sitúan la escala del objeto entre las dificultades
+de detección, sin establecer una comparación directa entre sus modelos.
+
+La calidad de los datos introduce restricciones adicionales. La ficha de
+\emph{baches-carreteras} documenta una escasa presencia de imágenes sin
+baches anotados y copias exactas o casi duplicadas entre entrenamiento y
+prueba \cite{Duranishhh_Baches}. La escasez de escenas negativas limita el
+examen de falsos positivos; las coincidencias entre particiones impiden asumir
+independencia por escena. Por tanto, la separación formal de los archivos
+no basta para garantizar una evaluación independiente.
+
+La evaluación entre dominios exige distinguir la transferencia de un modelo
+ya entrenado de su entrenamiento en otro conjunto. Arya et al.
+\cite{Arya_2021} estudiaron la reutilización de detectores con combinaciones
+de datos de distintos países. Hou et al. \cite{Hou_2024} propusieron
+adaptación durante la inferencia para tratar diferencias entre escenarios
+sin nuevas anotaciones. En cambio, la evaluación adicional de Wu et al.
+\cite{Wu_2025} en RDD2022 incluyó entrenamiento con ese conjunto. Este
+último protocolo examina la arquitectura con otros datos, pero no mide el
+desempeño sin reajuste de un detector entrenado en un dominio externo.
+
+La evidencia revisada señala dos cuestiones pertinentes para este estudio:
+la detección específica de baches puede diferir del promedio multiclase y
+el resultado depende de las condiciones de evaluación. Aplicar KillaV1 a
+Abancay requiere, por ello, medir sus predicciones frente a anotaciones locales
+reservadas para prueba. Esa evaluación permitiría estudiar la transferencia
+del detector sin atribuirle mejoras arquitectónicas ni extrapolar métricas
+de otros conjuntos.
+
+\section{Metodología}\label{sec2}
+
+El procedimiento se organizó mediante una adaptación expositiva de CRISP-ML(Q),
+marco de desarrollo de aplicaciones de aprendizaje automático con aseguramiento
+de la calidad \cite{Studer_2021}. De sus seis fases, la primera reúne el
+entendimiento del negocio y de los datos; aquí se presenta en dos subsecciones,
+seguidas de ingeniería de datos, ingeniería del modelo, evaluación, despliegue
+y monitoreo y mantenimiento. Los controles de archivos y anotaciones, la revisión
+de duplicados y la separación entre selección de pesos y prueba se describen
+como medidas de calidad a lo largo del procedimiento.
+
+\subsection{Entendimiento del negocio}\label{subsec:negocio}
+
+La tarea se delimitó como detección de una clase: bache. A partir de una imagen
+vial, KillaV1 produce cajas delimitadoras y puntuaciones de confianza. El alcance
+se restringió a la localización visual del daño; no incluyó la estimación de
+profundidad ni de severidad.
+
+Se establecieron dos ámbitos de evaluación: la prueba con datos externos y la
+prueba prevista con imágenes de Abancay, reservadas para evaluar el modelo sin
+intervenir en el entrenamiento ni en la selección de pesos. Los cuadernos
+contienen una evaluación cuantitativa externa y pruebas cualitativas de inferencia
+local en imágenes y video. Estas últimas no incluyeron anotaciones de referencia
+para calcular el desempeño local.
+% TODO-DATO: Documentar criterios de utilidad y condiciones de uso si el equipo
+% define una evaluación de aceptación; no constan metas numéricas de aceptación.
+
+\subsection{Análisis exploratorio de datos (EDA)}\label{subsec:eda}
+
+El análisis exploratorio de datos (EDA, del inglés \emph{exploratory data
+analysis}) se realizó en \texttt{killa.ipynb} sobre el conjunto
+\emph{baches-carreteras}, distribuido en Hugging Face por Duranishhh a partir
+del repositorio de Bisman-Singh-Dev \cite{Duranishhh_Baches,Bisman_Pothole_2026}.
+Se registraron 4\,719 imágenes y 7\,340 baches de una única clase, identificada
+como \texttt{0}, con etiquetas en formato YOLO. La Tabla~\ref{tab:eda_inventario}
+presenta las particiones originales. Según la ficha, el repositorio de origen
+incluye imágenes reales y sintéticas de diversas fuentes, sin documentación de
+la procedencia y licencia de cada imagen \cite{Duranishhh_Baches}.
+% TODO-DATO: Registrar la revisión de Hugging Face y la fecha de descarga
+% efectivamente utilizadas; la consulta editorial no identifica esa descarga.
+
+\begin{table}[htbp]
+\centering
+\caption{Inventario del conjunto externo antes de la depuración}
+\label{tab:eda_inventario}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Partición & Imágenes & Baches anotados & Sin baches anotados \\
+\midrule
+Entrenamiento & 3\,281 & 5\,353 & 18 \\
+Validación    & 720    & 993    & 2  \\
+Prueba        & 718    & 994    & 2  \\
+\midrule
+Total         & 4\,719 & 7\,340 & 22 \\
+\botrule
+\end{tabular}
+\end{table}
+
+Predominaron las imágenes con un solo bache anotado
+(Fig.~\ref{fig:eda_distribucion}); solo 22 imágenes (0.47\%) carecieron de
+anotaciones. Este último conteo describe el contenido de las etiquetas, sin
+acreditar mediante revisión visual que todas esas imágenes fueran negativas.
+
+\begin{figure}[H]
+\centering
+% Se ocultan los títulos internos del gráfico; los archivos originales se conservan.
+\includegraphics[trim=0 0 0 18bp,clip,width=\linewidth]{figures/eda_distribucion.png}
+\par\smallskip
+\makebox[0.5\linewidth]{\small (a)}%
+\makebox[0.5\linewidth]{\small (b)}
+\caption{Distribución original del conjunto externo: (a) imágenes por partición y (b) número de baches anotados por imagen, agrupando los casos de cinco o más}
+\label{fig:eda_distribucion}
+\end{figure}
+
+Se identificaron 118 resoluciones distintas. Las imágenes de
+640\,$\times$\,640 píxeles representaron 4\,054 casos (85.91\%); las
+665 restantes tuvieron otras dimensiones (Fig.~\ref{fig:eda_resoluciones}).
+Estas dimensiones corresponden a los archivos originales y se distinguieron
+del tamaño de entrada configurado para el detector.
+
+\begin{figure}[H]
+\centering
+\includegraphics[trim=0 0 0 18bp,clip,width=\linewidth]{figures/eda_resoluciones.png}
+\caption{Frecuencia de las seis resoluciones más comunes y agrupación de las restantes antes de la depuración}
+\label{fig:eda_resoluciones}
+\end{figure}
+
+La escala de las cajas se examinó mediante su ancho y alto relativos a las
+dimensiones de cada imagen. La Fig.~\ref{fig:eda_cajas} muestra su distribución
+y un ejemplo de anotación; esta inspección ilustrativa no constituyó una
+auditoría visual de todas las etiquetas.
+
+\begin{figure}[H]
+\centering
+\includegraphics[trim=0 0 0 18bp,clip,width=\linewidth]{figures/eda_cajas_anotacion.png}
+\par\smallskip
+\makebox[0.5\linewidth]{\small (a)}%
+\makebox[0.5\linewidth]{\small (b)}
+\caption{Cajas delimitadoras: (a) ancho y alto relativos a la imagen y (b) ejemplo de entrenamiento con un bache señalado mediante una caja amarilla \cite{Duranishhh_Baches}}
+\label{fig:eda_cajas}
+\end{figure}
+
+Se comprobó la existencia de imágenes y etiquetas, la concordancia entre el
+número de cajas de los metadatos y el de líneas no vacías de las etiquetas YOLO,
+y la geometría de las cajas de los metadatos. Ningún registro incumplió estos
+controles. No se verificó la equivalencia de coordenadas entre ambos formatos
+ni se documentó una revisión exhaustiva de la pertinencia de cada anotación.
+La comparación de huellas SHA-256 detectó dos grupos de archivos idénticos
+compartidos entre particiones. Este control se limitó a coincidencias exactas;
+la ficha también documenta imágenes casi duplicadas \cite{Duranishhh_Baches}.
+% TODO-DATO: Completar el inventario local, vías y cobertura, fechas, dispositivo,
+% resoluciones, criterios de anotación y control de calidad. Las rutas de los
+% cuadernos no bastan para reconstruir un conjunto local de evaluación.
+
+\subsection{Ingeniería de datos}\label{subsec:ingenieria_datos}
+
+Se conservaron las particiones originales y se excluyeron las copias exactas
+compartidas entre ellas. El procedimiento dio prioridad a prueba, seguida de
+validación y entrenamiento; se retiraron dos imágenes de entrenamiento, que
+quedó con 3\,279 imágenes. Validación y prueba mantuvieron 720 y 718 imágenes,
+respectivamente. Las imágenes y sus etiquetas YOLO se copiaron sin modificar
+su contenido. Cada etiqueta representó la clase y el centro, ancho y alto de
+la caja, normalizados respecto de las dimensiones de la imagen
+\cite{Duranishhh_Baches}. Se generaron listas de archivos por partición y una
+configuración común con sus rutas y el nombre de la clase.
+% TODO-DATO: Recuperar el número de cajas de entrenamiento después de excluir
+% las dos copias; los 5 353 baches de la Tabla de inventario son anteriores a ello.
+
+El tamaño de entrada y los aumentos se configuraron durante el entrenamiento,
+después de establecer las particiones (Tabla~\ref{tab:ingenieria_datos}). Se fijó
+\texttt{imgsz=640} y se aplicaron las transformaciones geométricas y de color
+a las imágenes de entrenamiento. La función independiente de redimensionado
+con relleno del cuaderno se utilizó para visualizar un ejemplo; no transformó
+los archivos exportados. Tampoco se aplicó una depuración por similitud visual,
+por lo que no se acreditó independencia por escena entre las particiones.
+
+% La clase sn-jnl envuelve las tablas en threeparttable; evitar [H] aquí.
+\begin{table}[htbp]
+\centering
+\caption{Configuración de entrada y aumento de datos registrada en el entrenamiento con Ultralytics 8.4.208}
+\label{tab:ingenieria_datos}
+\begin{tabular}{@{}p{0.28\linewidth}p{0.65\linewidth}@{}}
+\toprule
+Operación & Configuración \\
+\midrule
+Tamaño de entrada & \texttt{imgsz=640} \\
+Rotación & Hasta $\pm5^{\circ}$ (\texttt{degrees=5.0}) \\
+Traslación y escala & \texttt{translate=0.1}; \texttt{scale=0.5} \\
+Volteo & Horizontal: \texttt{fliplr=0.5}; vertical: \texttt{flipud=0.0} \\
+Variación de color & Tono: \texttt{hsv\_h=0.015}; saturación: \texttt{hsv\_s=0.7}; brillo: \texttt{hsv\_v=0.4} \\
+Composición de imágenes & \texttt{mosaic=1.0}; cierre programado mediante \texttt{close\_mosaic=10} sobre 50 épocas previstas \\
+\botrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Ingeniería del modelo}\label{subsec:ingenieria_modelo}
+
+KillaV1 se obtuvo mediante ajuste fino de YOLO26s para detectar la clase bache.
+La familia YOLO, del inglés \emph{You Only Look Once}, plantea la predicción
+conjunta de cajas y clases a partir de la imagen \cite{Redmon_2016}. YOLO26
+integra extracción y fusión de características a distintas escalas con ramas
+de asignación múltiple y uno a uno; esta última permite inferencia sin supresión
+adicional de máximos. También emplea regresión directa de cajas en lugar de
+la pérdida focal de distribución \cite{Jocher_2026}. Se utilizó la implementación
+de Ultralytics 8.4.208, con predicciones en tres escalas
+\cite{Ultralytics_2026}.
+
+El entrenamiento partió del archivo preentrenado \texttt{yolo26s.pt}. La salida
+se adaptó de 80 clases a una y el registro confirmó la transferencia de 696 de
+708 elementos de los pesos iniciales. No se introdujeron modificaciones
+estructurales en la arquitectura; KillaV1 designa el detector ajustado para
+esta tarea.
+% TODO-DATO: Registrar URL o repositorio, revisión y SHA-256 del archivo
+% yolo26s.pt utilizado; su procedencia exacta no consta en los artefactos locales.
+
+Se configuró un máximo de 50 épocas, con parada temprana tras ocho épocas sin
+mejora de mAP@0.5:0.95 en validación. La selección de pesos utilizó esa misma
+métrica, definida en la Sección~\ref{subsec:evaluacion}. La opción
+\texttt{optimizer=auto} seleccionó AdamW con una tasa inicial efectiva de 0.002,
+frente al valor nominal \texttt{lr0=0.01} mostrado en la configuración inicial.
+La Tabla~\ref{tab:entrenamiento_killa} distingue los parámetros configurados de
+los valores efectivos registrados. Los aumentos fueron los de la
+Tabla~\ref{tab:ingenieria_datos}; las demás opciones conservaron los valores
+predeterminados de la versión utilizada \cite{Ultralytics_2026}.
+% TODO-DATO: Recuperar modelo de CPU, memoria RAM y versión del sistema operativo
+% del equipo de entrenamiento; no inferirlos a partir de las rutas del cuaderno.
+
+\begin{table}[htbp]
+\centering
+\caption{Configuración del entrenamiento de KillaV1 registrada en el cuaderno}
+\label{tab:entrenamiento_killa}
+\begin{tabular}{@{}p{0.42\linewidth}p{0.51\linewidth}@{}}
+\toprule
+Elemento & Valor \\
+\midrule
+Modelo y clases & YOLO26s; una clase: bache \\
+Entrada & 640\,$\times$\,640 píxeles \\
+Épocas máximas y tamaño de lote & 50; 20 imágenes \\
+Optimizador seleccionado & AdamW, mediante \texttt{optimizer=auto} \\
+Tasa de aprendizaje inicial & 0.002 \\
+Decaimiento de pesos & Configurado: 0.001; efectivo en el grupo regularizado: 0.0009375 \\
+Factor final de tasa de aprendizaje & \texttt{lrf=0.01} \\
+Calentamiento & 3 épocas \\
+Parada temprana & 8 épocas sin mejora en validación \\
+Semilla y operaciones deterministas & 42; \texttt{deterministic=True} \\
+Procesos auxiliares de carga & \texttt{workers=0} \\
+Unidad de procesamiento gráfico (GPU) & NVIDIA GeForce RTX 4060 Laptop GPU \\
+Lenguaje y biblioteca de detección & Python 3.12.10; Ultralytics 8.4.208 \\
+Biblioteca de aprendizaje y compilación CUDA & PyTorch \texttt{2.14.1+cu126} \\
+\botrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluación del modelo}\label{subsec:evaluacion}
+
+\subsubsection{Métricas de evaluación}\label{subsubsec:metricas}
+
+Se utilizaron precisión, exhaustividad (\emph{recall}), mAP@0.5 y
+mAP@0.5:0.95. La correspondencia entre una predicción y una anotación se evaluó
+mediante la intersección sobre unión (IoU, del inglés \emph{intersection over
+union}), definida en la Ec.~\eqref{eq:killa_iou} \cite{Everingham_2010}:
+\begin{equation}
+\operatorname{IoU}(B_p,B_g)=
+\frac{\operatorname{area}(B_p\cap B_g)}
+     {\operatorname{area}(B_p\cup B_g)}.
+\label{eq:killa_iou}
+\end{equation}
+Aquí, $B_p$ es la caja predicha y $B_g$ la caja de referencia; el numerador
+representa el área de intersección y el denominador, el área de unión.
+Para cada umbral de IoU $\tau$, una detección se consideró verdadero positivo
+(TP) cuando coincidió con una anotación de su clase con
+$\operatorname{IoU}\geq\tau$, mediante un emparejamiento uno a uno.
+Las detecciones sin correspondencia se contaron como falsos positivos (FP) y las
+anotaciones sin detectar, como falsos negativos (FN) \cite{Ultralytics_2026}.
+
+La precisión $P$ mide la proporción de detecciones correctas y la exhaustividad
+$R$, la proporción de objetos de referencia detectados. Ambas se calcularon
+mediante la Ec.~\eqref{eq:killa_pr} \cite{Everingham_2010}:
+\begin{equation}
+P=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}},
+\qquad
+R=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}.
+\label{eq:killa_pr}
+\end{equation}
+Los términos TP, FP y FN corresponden a los conteos definidos anteriormente,
+para un mismo umbral de confianza y de IoU.
+
+La precisión promedio (AP, del inglés \emph{average precision}) resume la curva
+precisión--exhaustividad obtenida al variar la confianza. Para una clase $c$ y
+un umbral de IoU $\tau$, se expresa como el área de la
+Ec.~\eqref{eq:killa_ap}; en Ultralytics 8.4.208 se aproximó mediante integración
+trapezoidal sobre 101 puntos de exhaustividad \cite{Ultralytics_2026}:
+\begin{equation}
+\operatorname{AP}_{c}(\tau)=
+\int_0^1 \widetilde{P}_{c}(r;\tau)\,\mathrm{d}r.
+\label{eq:killa_ap}
+\end{equation}
+En esta expresión, $r$ representa la exhaustividad y
+$\widetilde{P}_{c}(r;\tau)$, la curva interpolada a partir de la envolvente de
+precisión para la clase $c$ al umbral $\tau$.
+
+La media de la precisión promedio (mAP, del inglés \emph{mean average precision}) se
+reportó para IoU de 0.5 y para diez umbrales entre 0.5 y 0.95, separados por
+0.05, siguiendo la convención de COCO \cite{COCO_Evaluacion}.
+La Ec.~\eqref{eq:killa_map} define ambas medidas:
+\begin{equation}
+\begin{aligned}
+\operatorname{mAP}_{0.5}
+  &=\frac{1}{C}\sum_{c=1}^{C}\operatorname{AP}_{c}(0.5),\\
+\operatorname{mAP}_{0.5:0.95}
+  &=\frac{1}{10C}\sum_{j=0}^{9}\sum_{c=1}^{C}
+       \operatorname{AP}_{c}(0.5+0.05j).
+\end{aligned}
+\label{eq:killa_map}
+\end{equation}
+Aquí, $C$ es el número de clases, $c$ identifica cada clase y $j$ recorre los diez
+umbrales de IoU. En este estudio $C=1$, de modo que la media entre clases
+coincide con AP para bache en cada umbral de IoU. La implementación de la Ec.~\eqref{eq:killa_map}
+se tomó del evaluador de Ultralytics \cite{Ultralytics_2026}.
+
+\subsubsection{Protocolo de evaluación}\label{subsubsec:protocolo}
+
+Los pesos con mayor mAP@0.5:0.95 en las 720 imágenes de validación se guardaron
+en \texttt{best.pt} y se copiaron como \texttt{killav1.pt}. Tras el entrenamiento,
+se reevaluaron en validación y se aplicaron a las 718 imágenes de prueba externa,
+con 994 baches anotados. La llamada explícita de prueba mantuvo
+\texttt{imgsz=640}, lote de 20 y la misma GPU. El evaluador utilizó un filtro
+mínimo de confianza de 0.001 y un máximo de 300 detecciones por imagen
+\cite{Ultralytics_2026}. Se dispone de una corrida completa documentada, sin
+repeticiones que permitan estimar variabilidad entre entrenamientos. La prueba
+externa se interpretó como exploratoria por las coincidencias entre escenas
+advertidas en la ficha \cite{Duranishhh_Baches}.
+
+La precisión y la exhaustividad devueltas por el evaluador corresponden a IoU
+de 0.5 y al punto que maximiza la curva suavizada de
+$F_1=2PR/(P+R)$ en cada conjunto evaluado \cite{Ultralytics_2026}. Por tanto,
+estos valores no representan un umbral operativo fijado antes de la prueba.
+Las mAP resumen el barrido de confianza descrito en la
+Sección~\ref{subsubsec:metricas}.
+
+Las pruebas locales se inspeccionaron en las salidas guardadas de
+\texttt{killa.ipynb} y \texttt{pruebas-killa.ipynb}. Este último cuaderno
+registró inferencias en imágenes y video con entrada de tamaño 640 y umbral
+de confianza de 0.25. Se examinaron como evidencia cualitativa, sin calcular
+métricas frente a anotaciones locales. La evaluación cuantitativa en Abancay
+sigue pendiente; su umbral operativo deberá fijarse previamente con validación
+externa, sin ajustarlo con las imágenes destinadas a la prueba local.
+% TODO-DATO: Recuperar pesos, results.csv, args.yaml, metricas_test.json y salidas
+% completas de la corrida killav1-3. No están incluidos en esta copia de trabajo;
+% las cifras aquí utilizadas proceden de las salidas persistidas del notebook.
+
+\subsection{Despliegue}\label{subsec:despliegue}
+
+La inferencia se ejecutó en cuadernos y produjo visualizaciones de imágenes
+y archivos de video con detecciones. Esta implementación permitió inspeccionar
+las predicciones, pero no incluyó una integración operativa para la inspección
+municipal ni una validación de funcionamiento en tiempo real.
+
+\subsection{Monitoreo y mantenimiento}\label{subsec:monitoreo}
+
+No se realizó seguimiento del detector en operación ni se documentaron ciclos
+de actualización de los pesos. Esta fase quedó fuera del trabajo ejecutado.
+
+\section{Resultados}\label{sec3}
+
+El entrenamiento se detuvo al completar 47 de las 50 épocas previstas, tras
+ocho épocas sin mejora de la métrica de selección. Los mejores pesos
+correspondieron a la época 39. La Fig.~\ref{fig:curvas_killav1} muestra un
+aumento de mAP en validación durante el entrenamiento, con fluctuaciones y
+sin superar posteriormente el máximo de mAP@0.5:0.95 de esa época.
+% Evidencia: killa.ipynb, celda 17 (exec. 50) y figura de celda 20 (exec. 52).
+
+\begin{figure}[htbp]
+\centering
+% Se ocultan solo los títulos internos; se conserva la imagen original.
+\includegraphics[trim=0 0 0 18bp,clip,width=\linewidth]{figures/curvas_killav1.png}
+\par\smallskip
+\makebox[0.5\linewidth]{\small (a)}%
+\makebox[0.5\linewidth]{\small (b)}
+\caption{Evolución del entrenamiento registrada en el cuaderno: (a) mAP@0.5 y mAP@0.5:0.95 en validación y (b) pérdida de localización en entrenamiento y validación. La etiqueta \emph{Box loss} corresponde a esta última pérdida.}
+\label{fig:curvas_killav1}
+\end{figure}
+
+La Tabla~\ref{tab:resultados_killa} presenta la reevaluación de los pesos
+seleccionados en validación y su evaluación en prueba externa. En prueba,
+la mAP@0.5 fue de 0.874 y descendió a 0.585 al promediar los diez umbrales
+de IoU. La precisión y la exhaustividad fueron 0.871 y 0.810, respectivamente,
+en el punto de confianza seleccionado por el evaluador para ese conjunto.
+Estas cifras corresponden a la corrida documentada y no estiman variabilidad
+entre entrenamientos.
+% Las cifras de validación son las de la reevaluación final de best.pt:
+% 0.906, 0.840, 0.908 y 0.619. La fila de la época 39 muestra, respectivamente,
+% 0.907, 0.840, 0.909 y 0.619; no se mezclaron ambas salidas.
+
+\begin{table}[htbp]
+\centering
+\caption{Desempeño de los pesos seleccionados en las particiones externas. Métricas expresadas como fracciones y redondeadas a tres decimales según el registro.}
+\label{tab:resultados_killa}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Partición & Imágenes & Baches & $P$ & $R$ & mAP@0.5 & mAP@0.5:0.95 \\
+\midrule
+Validación & 720 & 993 & 0.906 & 0.840 & 0.908 & 0.619 \\
+Prueba & 718 & 994 & 0.871 & 0.810 & 0.874 & 0.585 \\
+\botrule
+\end{tabular}
+\end{table}
+
+Las pruebas locales produjeron visualizaciones de detecciones sobre fotografías
+y un video, sin métricas calculadas frente a anotaciones. En los dos ejemplos
+de la Fig.~\ref{fig:inferencia_local} se generaron dos y cuatro cajas,
+respectivamente, con confianza mínima de 0.25. Entre las regiones señaladas
+figura una tapa de registro. Esta observación identifica un caso para revisar
+en el análisis de errores; sin anotaciones de referencia no permite calcular
+la precisión ni la exhaustividad local.
+% Evidencia: pruebas-killa.ipynb, celdas 1 y 3 (exec. 8 y 17); video, celda 5
+% (exec. 10). El texto introductorio dice cuatro imágenes, pero el código
+% ejecutado selecciona dos: sorted(...)[60:62].
+
+\begin{figure}[htbp]
+\centering
+% Se ocultan los nombres y conteos del encabezado; las predicciones no se alteran.
+\includegraphics[trim=0 0 0 36bp,clip,width=\linewidth]{figures/inferencia_local.png}
+\par\smallskip
+\makebox[0.5\linewidth]{\small (a)}%
+\makebox[0.5\linewidth]{\small (b)}
+\caption{Inferencias cualitativas en dos fotografías de la carpeta local de Abancay, con umbral de confianza de 0.25: (a) dos detecciones y (b) cuatro detecciones. Las cajas y puntuaciones son predicciones del detector, no anotaciones de referencia.}
+\label{fig:inferencia_local}
+\end{figure}
+% TODO-DATO: Confirmar procedencia y permisos de las fotografías locales y
+% documentar el tratamiento de personas y matrículas antes de difundirlas.
+
+\section{Discusión}\label{sec12}
+
+La prueba externa permite describir el comportamiento de KillaV1 en la
+partición disponible, pero no resuelve todavía la pregunta sobre su desempeño
+en Abancay. El descenso de mAP al exigir mayores coincidencias espaciales
+muestra que la evaluación con IoU de 0.5 ofrece una valoración menos exigente
+de la localización que el promedio hasta 0.95. La diferencia entre ambas
+métricas no identifica por sí sola las causas de los errores; para ello se
+requiere revisar las cajas predichas y las anotaciones.
+
+La principal restricción de la prueba externa es la independencia entre
+escenas. La exclusión mediante SHA-256 retiró copias exactas compartidas,
+pero no las imágenes casi duplicadas advertidas por el distribuidor
+\cite{Duranishhh_Baches}. La similitud residual podría favorecer las métricas,
+aunque su efecto sobre esta corrida no se cuantificó. Además, la escasa
+presencia de imágenes sin baches anotados limita la evaluación del detector
+en escenas negativas. Los controles de geometría y conteo tampoco acreditan
+que todas las anotaciones sean correctas o exhaustivas. Estas limitaciones
+impiden interpretar las cifras como una estimación general del desempeño
+en vías no observadas.
+
+Las métricas de otros trabajos no constituyen una línea base experimental
+para KillaV1. YOLOv8-PD se evaluó sobre una selección multiclase de RDD2022
+\cite{Zeng_2024}, mientras que este estudio utilizó un conjunto dedicado a
+baches. A su vez, las pruebas de Wu et al. \cite{Wu_2025} en RDD2022
+incluyeron entrenamiento con ese conjunto. Las diferencias de composición,
+partición y protocolo impiden ordenar estos detectores por sus cifras.
+La evidencia de cambios entre escenarios descrita por Hou et al.
+\cite{Hou_2024} refuerza la necesidad de evaluar el modelo en el dominio
+de destino, pero no demuestra que ese cambio explique los errores locales
+de KillaV1.
+
+Las inferencias en Abancay aportan indicios para definir el análisis de
+errores. La detección de una tapa de registro sugiere revisar las confusiones
+con otros elementos de la calzada. Sin embargo, los ejemplos mostrados no
+permiten establecer la frecuencia de esas confusiones ni la proporción de
+baches omitidos. Tampoco se dispone de un inventario local que sustente
+representatividad geográfica o diversidad de condiciones de captura. La
+inspección visual debe complementarse con anotaciones y una prueba reservada
+para ese fin.
+
+El siguiente paso experimental es conformar y documentar el conjunto local,
+con criterios de anotación y revisión que permitan distinguir baches de otros
+elementos viales e incluir escenas negativas. La evaluación deberá utilizar
+los pesos seleccionados externamente y un umbral de confianza fijado antes
+de consultar la prueba local. Así podrán cuantificarse los falsos positivos
+y falsos negativos sin convertir esa prueba en un conjunto de ajuste. La
+revisión de imágenes casi duplicadas y la repetición del entrenamiento
+permitirían, por separado, examinar la independencia de la evaluación externa
+y la variabilidad entre corridas. Hasta completar esas comprobaciones, la
+utilidad para la inspección vial permanece como una posibilidad por evaluar.
+
+\section{Conclusiones}\label{sec13}
+
+Se obtuvo KillaV1 mediante ajuste fino de YOLO26s para la clase bache. En la
+prueba externa de 718 imágenes y 994 baches anotados, los pesos seleccionados
+alcanzaron una mAP@0.5 de 0.874 y una mAP@0.5:0.95 de 0.585. Estos
+resultados describen una corrida documentada y una evaluación exploratoria,
+limitada por imágenes casi duplicadas entre particiones y escasez de escenas
+sin baches anotados.
+
+Las pruebas cualitativas en imágenes y video de Abancay permitieron inspeccionar
+predicciones, pero no establecieron el desempeño local. Por tanto, el objetivo
+de evaluar la transferencia a sus vías urbanas sigue pendiente. Su resolución
+requiere una prueba local anotada e independiente del entrenamiento y de la
+selección de pesos y umbrales.
+
+\backmatter
+\section*{Declaraciones}
+% Los apartados sin información confirmada se conservan comentados en esta
+% versión; deben completarse antes de preparar una versión de envío.
+
+% \subsection*{Financiamiento}
+% TODO-DATO: Los autores deben confirmar si hubo financiamiento y, de haberlo,
+% identificar entidad, proyecto y número de subvención. No se presume su ausencia.
+
+\subsection*{Disponibilidad de datos y código}
+El conjunto externo está disponible en Hugging Face bajo el identificador
+\texttt{Duranishhh/baches-carreteras} \cite{Duranishhh_Baches}, con procedencia
+declarada en el repositorio de Bisman-Singh-Dev \cite{Bisman_Pothole_2026}.
+La ficha no documenta la licencia individual de las imágenes.
+% TODO-DATO: Confirmar condiciones de reutilización de datos, pesos y figuras.
+% Completar URL y revisión del código, pesos y registros de entrenamiento,
+% condiciones de acceso al conjunto local y versión exacta de los datos externos.
+
+% \subsection*{Conflictos de interés}
+% TODO-DATO: Incorporar la declaración confirmada por todos los autores.
+
+% \subsection*{Contribuciones de autoría}
+% TODO-DATO: Confirmar autores y contribuciones efectivas; no atribuir roles
+% a partir de los nombres existentes en la plantilla.
+
+% \subsection*{Ética y tratamiento de imágenes}
+% TODO-DATO: Confirmar requisitos institucionales, permisos de captura y uso,
+% presencia de personas o matrículas y tratamiento efectivamente realizado.
+% No se ha documentado anonimización ni una aprobación ética.
+
+\subsection*{Uso de inteligencia artificial generativa}
+Se utilizó Codex como asistencia para la revisión editorial en español,
+la organización del texto y el contraste de su descripción experimental con
+las salidas guardadas de los cuadernos. La responsabilidad del contenido
+científico corresponde a los autores.
+% TODO-DATO: Confirmar y ampliar esta declaración con cualquier otro uso real
+% de IA. Política consultada el 2026-12-07:
+% https://link.springer.com/brands/discover/policies (sección Artificial intelligence).
+
+% Conservar el estilo numérico seleccionado por la clase, sin modificar .cls/.bst.
+\bibliography{sn-bibliography}
+\end{document}
