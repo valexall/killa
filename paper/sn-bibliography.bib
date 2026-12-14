@@ -1,0 +1,365 @@
+%%============================================================================%%
+%% sn-bibliography.bib - corpus curado y fuentes del dataset sobre deteccion de danos
+%% viales. Formato compatible con sn-mathphys-num (Springer Nature).
+%% Uso desde el .tex:  \bibliography{sn-bibliography}
+%% Nota: la clave duplicada "Arya_2020" se dividio en Arya_2020_arxiv (preprint)
+%% y Arya_2020_ieee (proceedings IEEE).
+%% Las siglas van entre llaves {} para que BibTeX no las pase a minusculas.
+%%============================================================================%%
+
+%% verificado 2026-12-07 (DOI resuelto a IEEE; titulo/autores/ano y paginas contrastados con DBLP; resumen del manuscrito de autores consultado en https://arxiv.org/abs/1506.02640)
+@inproceedings{Redmon_2016,
+  author    = "Redmon, J. and Divvala, S. and Girshick, R. and Farhadi, A.",
+  title     = "You Only Look Once: Unified, Real-Time Object Detection",
+  booktitle = "2016 IEEE Conference on Computer Vision and Pattern Recognition ({CVPR})",
+  pages     = "779--788",
+  year      = "2016",
+  doi       = "10.1109/CVPR.2016.91"
+}
+
+%% verificado 2026-12-07 (DOI arXiv, titulo, autores y ano coinciden; resumen, secciones 3.1--3.2 y suplemento S2 consultados en https://arxiv.org/html/2606.03748v1)
+%% Preprint que describe el modelo; no se identifico una version editorial publicada.
+@misc{Jocher_2026,
+  author        = "Jocher, G. and Qiu, J. and Liu, M. and Lyu, S. and Akyon, F. C. and Kalfaoglu, M. E.",
+  title         = "Ultralytics {YOLO26}: Unified Real-Time End-to-End Vision Models",
+  year          = "2026",
+  archivePrefix = "arXiv",
+  eprint        = "2606.03748",
+  doi           = "10.48550/arXiv.2606.03748",
+  note          = "Preprint at \url{https://arxiv.org/abs/2606.03748}"
+}
+
+%% verificado 2026-12-07 (version y commit 675c556 contrastados con la release oficial; configuracion, modelo y codigo de metricas/validacion consultados bajo la etiqueta v8.4.208)
+%% Fuentes: https://github.com/ultralytics/ultralytics/releases/tag/v8.4.208
+%% https://raw.githubusercontent.com/ultralytics/ultralytics/v8.4.208/ultralytics/utils/metrics.py
+%% https://raw.githubusercontent.com/ultralytics/ultralytics/v8.4.208/ultralytics/engine/validator.py
+@misc{Ultralytics_2026,
+  author       = "{Ultralytics}",
+  title        = "Ultralytics {YOLO}, versi{\'o}n 8.4.208",
+  year         = "2026",
+  howpublished = "Software y c{\'o}digo fuente",
+  url          = "https://github.com/ultralytics/ultralytics/tree/v8.4.208",
+  note         = "Versi{\'o}n v8.4.208, commit 675c556. Consultado el 7 de diciembre de 2026"
+}
+
+%% verificado 2026-12-07 (DOI resuelto + titulo/autores/ano, revista, volumen, numero y paginas coinciden con Springer y repositorio de Edinburgh; resumen y seccion de evaluacion consultados)
+%% Fuentes: https://doi.org/10.1007/s11263-009-0275-4
+%% https://www.pure.ed.ac.uk/ws/portalfiles/portal/7879113/ijcv_voc09.pdf
+@article{Everingham_2010,
+  author  = "Everingham, M. and Van Gool, L. and Williams, C. K. I. and Winn, J. and Zisserman, A.",
+  title   = "The {Pascal} Visual Object Classes ({VOC}) Challenge",
+  journal = "International Journal of Computer Vision",
+  volume  = "88",
+  number  = "2",
+  pages   = "303--338",
+  year    = "2010",
+  doi     = "10.1007/s11263-009-0275-4"
+}
+
+%% verificado 2026-12-07 (documentacion oficial: definiciones de AP, promediado entre clases y diez umbrales IoU; protocolo en linea consultado, sin DOI asignado)
+@misc{COCO_Evaluacion,
+  author       = "{COCO}",
+  title        = "Detection Evaluation",
+  howpublished = "Documentaci{\'o}n oficial del protocolo de evaluaci{\'o}n de detecci{\'o}n",
+  url          = "https://cocodataset.org/dataset/detection-eval.htm",
+  note         = "Versi{\'o}n en l{\'i}nea del protocolo con umbrales IoU 0.50:0.05:0.95. Consultado el 7 de diciembre de 2026"
+}
+
+%% verificado 2026-12-07 (DOI resuelto + titulo/autores/ano, revista, volumen, numero y paginas coinciden; resumen y secciones 3 y 3.1 consultados en https://www.mdpi.com/2504-4990/3/2/20)
+%% verificado 2026-12-07 (consulta complementaria: resumen y seccion 3 confirman seis fases, primera fase conjunta de negocio y datos y calidad transversal).
+@article{Studer_2021,
+  author  = "Studer, S. and Bui, T. B. and Drescher, C. and Hanuschkin, A. and Winkler, L. and Peters, S. and M{\"u}ller, K.-R.",
+  title   = "Towards {CRISP-ML(Q)}: A Machine Learning Process Model with Quality Assurance Methodology",
+  journal = "Machine Learning and Knowledge Extraction",
+  volume  = "3",
+  number  = "2",
+  pages   = "392--413",
+  year    = "2021",
+  doi     = "10.3390/make3020020"
+}
+
+%% Fuente externa seleccionada; cifras y limitaciones segun la ficha del publicador.
+%% verificado 2026-12-07 (Ficha de Hugging Face: autor, titulo, clase y limitaciones; https://huggingface.co/datasets/Duranishhh/baches-carreteras)
+%% verificado 2026-12-07 (consulta complementaria: inventario, formato y limitaciones de la ficha; la revision descargada por el equipo sigue sin identificarse).
+@misc{Duranishhh_Baches,
+  author       = "{Duranishhh}",
+  title        = "Baches en carreteras: 4.719 im{\'a}genes con 7.340 baches marcados",
+  howpublished = "Hugging Face, conjunto de datos",
+  url          = "https://huggingface.co/datasets/Duranishhh/baches-carreteras",
+  note         = "Consultado el 7 de diciembre de 2026. Im{\'a}genes y etiquetas redistribuidas desde Bisman-Singh-Dev; v{\'e}ase la ficha para procedencia y limitaciones"
+}
+
+%% Repositorio de origen identificado en la ficha de baches-carreteras.
+%% verificado 2026-12-07 (Repositorio principal y atribucion de la ficha de Hugging Face coinciden; https://github.com/Bisman-Singh-Dev/YOLO-Pothole-Detection-Model)
+@misc{Bisman_Pothole_2026,
+  author       = "{Bisman-Singh-Dev}",
+  title        = "{YOLO-Pothole-Detection-Model}",
+  year         = "2026",
+  howpublished = "GitHub, repositorio de c{\'o}digo, datos y pesos",
+  url          = "https://github.com/Bisman-Singh-Dev/YOLO-Pothole-Detection-Model/tree/bd8238b0f87083a1cea658336307d15b54eb7500",
+  note         = "Versi{\'o}n bd8238b; referencia de origen seg{\'u}n la ficha de Duranishhh en Hugging Face"
+}
+
+%% 01 - Survey de deteccion de danos viales en tiempo real
+%% verificado 2026-12-07 (DOI, titulo, autores, ano y numero de articulo contrastados; resumen y alcance de la revision consultados; https://link.springer.com/article/10.1007/s11554-025-01683-1)
+@article{Abdelwahed_2025,
+  author  = "Abdelwahed, S. H. and Sharobim, B. K. and Wasfey, B. and Said, L. A.",
+  title   = "Advancements in real-time road damage detection: a comprehensive survey of methodologies and datasets",
+  journal = "Journal of Real-Time Image Processing",
+  volume  = "22",
+  number  = "4",
+  pages   = "137",
+  year    = "2025",
+  doi     = "10.1007/s11554-025-01683-1"
+}
+
+%% 02 - Revision de deteccion de grietas en infraestructura civil
+%% verificado 2026-12-07 (DOI y metadatos coinciden; resumen y clasificacion de metodos consultados; https://www.mdpi.com/2072-4292/16/16/2910)
+@article{Yuan_2024,
+  author  = "Yuan, Q. and Shi, Y. and Li, M.",
+  title   = "A Review of Computer Vision-Based Crack Detection Methods in Civil Infrastructure: Progress and Challenges",
+  journal = "Remote Sensing",
+  volume  = "16",
+  number  = "16",
+  pages   = "2910",
+  year    = "2024",
+  doi     = "10.3390/rs16162910"
+}
+
+%% 03 - Revision de DL para analisis de carreteras en conduccion autonoma
+%% verificado 2026-12-07 (DOI y metadatos coinciden; resumen y comparacion de detectores consultados; https://www.mdpi.com/2076-3417/14/11/4705)
+@article{Botezatu_2024,
+  author  = "Botezatu, A.-P. and Burlacu, A. and Orhei, C.",
+  title   = "A Review of Deep Learning Advancements in Road Analysis for Autonomous Driving",
+  journal = "Applied Sciences",
+  volume  = "14",
+  number  = "11",
+  pages   = "4705",
+  year    = "2024",
+  doi     = "10.3390/app14114705"
+}
+
+%% 04 - Enfoque data-driven para deteccion de grietas con IA
+%% verificado 2026-12-07 (DOI y metadatos coinciden; resumen e introduccion consultados; https://www.frontiersin.org/journals/sustainable-cities/articles/10.3389/frsc.2023.1253627/full)
+@article{Chakurkar_2023,
+  author  = "Chakurkar, P. S. and Vora, D. and Patil, S. and Mishra, S. and Kotecha, K.",
+  title   = "Data-driven approach for {AI}-based crack detection: techniques, challenges, and future scope",
+  journal = "Frontiers in Sustainable Cities",
+  volume  = "5",
+  pages   = "1253627",
+  year    = "2023",
+  doi     = "10.3389/frsc.2023.1253627"
+}
+
+%% 05 - Survey de tecnologias de deteccion de grietas en estructuras (2022-2023)
+%% verificado 2026-12-07 (DOI y metadatos coinciden; resumen y alcance estructural consultados; https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2024.1321634/full)
+@article{Kaveh_2024,
+  author  = "Kaveh, H. and Alhajj, R.",
+  title   = "Recent advances in crack detection technologies for structures: a survey of 2022--2023 literature",
+  journal = "Frontiers in Built Environment",
+  volume  = "10",
+  pages   = "1321634",
+  year    = "2024",
+  doi     = "10.3389/fbuil.2024.1321634"
+}
+
+%% 06 - Preprint RDD2020: transfer learning entre paises
+%% verificado 2026-12-07 (consulta complementaria: arXiv 2008.13101v1, seccion de evaluacion y Tabla 3; F1 D00 de 0.024--0.051 en India con modelos entrenados en Japon, 1000 imagenes e IoU 0.5; no es una cifra de baches).
+%% https://arxiv.org/html/2008.13101v1
+@misc{Arya_2020_arxiv,
+  author        = "Arya, D. and Maeda, H. and Ghosh, S. K. and Toshniwal, D. and Mraz, A. and Kashiyama, T. and Sekimoto, Y.",
+  title         = "Transfer Learning-based Road Damage Detection for Multiple Countries",
+  year          = "2020",
+  note          = "Preprint at \url{https://arxiv.org/abs/2008.13101}",
+  archivePrefix = "arXiv",
+  eprint        = "2008.13101",
+  primaryClass  = "cs.CV"
+}
+
+%% Version publicada del trabajo sobre deteccion para multiples paises.
+%% verificado 2026-12-07 (DOI, titulo, autores, ano, volumen y articulo contrastados con registro editorial indexado y metadatos bibliograficos; resumen editorial consultado)
+%% Fuente: https://www.sciencedirect.com/science/article/abs/pii/S0926580521003861
+%% El preprint Arya_2020_arxiv se conserva para las cifras ya citadas en la Introduccion;
+%% pendiente contrastarlas con la version publicada antes de migrar esa cita.
+@article{Arya_2021,
+  author  = "Arya, D. and Maeda, H. and Ghosh, S. K. and Toshniwal, D. and Mraz, A. and Kashiyama, T. and Sekimoto, Y.",
+  title   = "Deep learning-based road damage detection and classification for multiple countries",
+  journal = "Automation in Construction",
+  volume  = "132",
+  pages   = "103935",
+  year    = "2021",
+  doi     = "10.1016/j.autcon.2021.103935"
+}
+
+%% Lugar editorial Big Data 2020: registro institucional de SMU
+%% https://www.smu.edu.sg/components/rps/rps.iframe.server.php?ipp=30&page=197
+%% 07 - GRDDC'2020 (IEEE BigData Cup): estado del arte
+%% verificado 2026-12-07 (DOI, autores y paginas contrastados con DBLP; resumen de autores consultado en arXiv:2011.08740; https://dblp.org/rec/conf/bigdataconf/AryaMGTOKS20.html)
+%% verificado 2026-12-07 (lugar editorial de las actas: Piscataway, NJ; se completa para evitar el marcador de ubicacion generado por el estilo).
+@inproceedings{Arya_2020_ieee,
+  author    = "Arya, D. and Maeda, H. and Ghosh, S. K. and Toshniwal, D. and Omata, H. and Kashiyama, T. and Sekimoto, Y.",
+  title     = "Global Road Damage Detection: State-of-the-art Solutions",
+  booktitle = "2020 IEEE International Conference on Big Data (Big Data)",
+  pages     = "5533--5539",
+  publisher = "IEEE",
+  address   = "Piscataway, NJ, USA",
+  year      = "2020",
+  doi       = "10.1109/BigData50022.2020.9377790"
+}
+
+%% 08 - Articulo fundacional (RDD2018): 8 clases, captura con smartphone
+%% verificado 2026-12-07 (DOI y metadatos coinciden con Wiley; resumen y captura con smartphone contrastados; https://onlinelibrary.wiley.com/doi/10.1111/mice.12387)
+%% verificado 2026-12-07 (consulta complementaria del manuscrito de autores arXiv 1801.09454v2, secciones 3.1 y 3.3--3.4: 163664 capturadas y 9053 anotadas; esta comprobacion de cifras no sustituye la identificacion de la version editorial).
+%% https://arxiv.org/html/1801.09454v2
+@article{Maeda_2018,
+  author  = "Maeda, H. and Sekimoto, Y. and Seto, T. and Kashiyama, T. and Omata, H.",
+  title   = "Road Damage Detection and Classification Using Deep Neural Networks with Smartphone Images",
+  journal = "Computer-Aided Civil and Infrastructure Engineering",
+  volume  = "33",
+  number  = "12",
+  pages   = "1127--1141",
+  year    = "2018",
+  doi     = "10.1111/mice.12387"
+}
+
+%% 09 - YOLOv8-PD: YOLOv8n mejorado para deteccion de danos viales
+%% verificado 2026-12-07 (DOI y metadatos coinciden; arquitectura y omisiones de baches consultadas en resultados; https://www.nature.com/articles/s41598-024-62933-z)
+%% verificado 2026-12-07 (consulta complementaria del PDF publicado, pp. 8 y 12: seleccion 10000/8000/2000; Tabla 7, ALL 70.6 y D40 53.1; Fig. 14, omisiones de baches pequenos).
+%% https://www.nature.com/articles/s41598-024-62933-z.pdf
+@article{Zeng_2024,
+  author  = "Zeng, J. and Zhong, H.",
+  title   = "{YOLOv8-PD}: an improved road damage detection algorithm based on {YOLOv8n} model",
+  journal = "Scientific Reports",
+  volume  = "14",
+  number  = "1",
+  pages   = "12052",
+  year    = "2024",
+  doi     = "10.1038/s41598-024-62933-z"
+}
+
+%% 10 - YOLOv8 + atencion deformable (entorno embebido).
+%% Titulo confirmado; se omite el supuesto numero de fasciculo 8,
+%% pues la cita editorial identifica volumen 6 y articulo 421.
+%% verificado 2026-12-07 (DOI y metadatos editoriales coinciden; resumen y secciones 3 y 4 consultados; https://link.springer.com/article/10.1007/s42452-024-06129-0)
+@article{Jiang_2024,
+  author  = "Jiang, Y.",
+  title   = "Road damage detection and classification using deep neural networks",
+  journal = "Discover Applied Sciences",
+  volume  = "6",
+  pages   = "421",
+  year    = "2024",
+  doi     = "10.1007/s42452-024-06129-0"
+}
+
+%% 11 - Evaluacion de YOLOv5 sobre RDD2018
+%% verificado 2026-12-07 (DOI y metadatos coinciden; resumen y comparacion de detectores consultados; https://www.mdpi.com/2076-3417/13/22/12445)
+@article{Pham_2023,
+  author  = "Pham, S. V. H. and Nguyen, K. V. T.",
+  title   = "Productivity Assessment of the {YOLO} {V5} Model in Detecting Road Surface Damages",
+  journal = "Applied Sciences",
+  volume  = "13",
+  number  = "22",
+  pages   = "12445",
+  year    = "2023",
+  doi     = "10.3390/app132212445"
+}
+
+%% 14 - CNN y tuning para GRDDC'2020 (dos etapas vs una)
+%% verificado 2026-12-07 (DOI y metadatos contrastados con ORCID y registro del congreso; resumen y comparacion consultados en manuscrito de autores; https://arxiv.org/pdf/2103.09512)
+%% verificado 2026-12-07 (lugar editorial de las actas: Piscataway, NJ; se completa para evitar el marcador de ubicacion generado por el estilo).
+@inproceedings{Vishwakarma_2020,
+  author    = "Vishwakarma, R. and Vennelakanti, R.",
+  title     = "{CNN} Model \& Tuning for Global Road Damage Detection",
+  booktitle = "2020 IEEE International Conference on Big Data (Big Data)",
+  pages     = "5609--5615",
+  publisher = "IEEE",
+  address   = "Piscataway, NJ, USA",
+  year      = "2020",
+  doi       = "10.1109/BigData50022.2020.9377902"
+}
+
+%% Lugar editorial Big Data 2022: portada legal de las actas IEEE
+%% https://www.proceedings.com/content/067/067466webtoc.pdf
+%% 15 - CRDDC'2022: paper canonico de RDD2022
+%% verificado 2026-12-07 (DOI y metadatos coinciden con IEEE; resumen y alcance multinacional consultados; https://ieeexplore.ieee.org/abstract/document/10021040)
+%% verificado 2026-12-07 (lugar editorial de las actas: Piscataway, NJ; se completa para evitar el marcador de ubicacion generado por el estilo).
+@inproceedings{Arya_2022,
+  author    = "Arya, D. and Maeda, H. and Ghosh, S. K. and Toshniwal, D. and Omata, H. and Kashiyama, T. and Sekimoto, Y.",
+  title     = "Crowdsensing-based Road Damage Detection Challenge ({CRDDC}'2022)",
+  booktitle = "2022 IEEE International Conference on Big Data (Big Data)",
+  pages     = "6378--6386",
+  publisher = "IEEE",
+  address   = "Piscataway, NJ, USA",
+  year      = "2022",
+  doi       = "10.1109/BigData55660.2022.10021040"
+}
+
+%% 17 - RDD-YOLO: YOLOv8x mejorado sobre RDD2022
+%% verificado 2026-12-07 (DOI y metadatos coinciden; resumen y modificaciones de RDD-YOLO consultados; https://www.mdpi.com/2076-3417/14/8/3360)
+@article{Li_2024,
+  author  = "Li, Y. and Yin, C. and Lei, Y. and Zhang, J. and Yan, Y.",
+  title   = "{RDD-YOLO}: Road Damage Detection Algorithm Based on Improved You Only Look Once Version 8",
+  journal = "Applied Sciences",
+  volume  = "14",
+  number  = "8",
+  pages   = "3360",
+  year    = "2024",
+  doi     = "10.3390/app14083360"
+}
+
+%% 18 - Monitoreo en tiempo real de la red vial (preprocesamiento + NN)
+%% verificado 2026-12-07 (DOI y metadatos coinciden; resumen y preprocesamiento/pseudoetiquetas consultados; https://www.mdpi.com/2504-2289/8/10/136)
+@article{Shakhovska_2024,
+  author  = "Shakhovska, N. and Yakovyna, V. and Mysak, M. and Mitoulis, S.-A. and Argyroudis, S. and Syerov, Y.",
+  title   = "Real-Time Monitoring of Road Networks for Pavement Damage Detection Based on Preprocessing and Neural Networks",
+  journal = "Big Data and Cognitive Computing",
+  volume  = "8",
+  number  = "10",
+  pages   = "136",
+  year    = "2024",
+  doi     = "10.3390/bdcc8100136"
+}
+
+%% 19 - Test-time adaptation entre escenarios (brecha de distribucion)
+%% verificado 2026-12-07 (DOI y metadatos coinciden; resumen y protocolo de adaptacion consultados; https://www.mdpi.com/2076-3417/14/24/11974)
+%% verificado 2026-12-07 (consulta complementaria: texto editorial sobre cambios de fondo, perspectiva y ambiente; adaptacion en inferencia sin nuevas anotaciones).
+@article{Hou_2024,
+  author  = "Hou, Y. and Li, Y. and Du, M. and Li, L. and Wu, D. and Yu, J.",
+  title   = "Bridging Data Distribution Gaps: Test-Time Adaptation for Enhancing Cross-Scenario Pavement Distress Detection",
+  journal = "Applied Sciences",
+  volume  = "14",
+  number  = "24",
+  pages   = "11974",
+  year    = "2024",
+  doi     = "10.3390/app142411974"
+}
+
+%% 20 - Diseno de modelo para danos viales pequenos (RSDD)
+%% verificado 2026-12-07 (DOI y metadatos coinciden; resumen sobre extraccion y fusion para danos pequenos consultado; https://www.nature.com/articles/s41598-025-95502-z)
+%% verificado 2026-12-07 (consulta complementaria del texto publicado en PMC11958757: autores, extraccion/fusion multiescala y seccion Generalizability experiments; incluye entrenamiento en RDD2022).
+%% https://pmc.ncbi.nlm.nih.gov/articles/PMC11958757/
+@article{Wu_2025,
+  author  = "Wu, C. and Ye, M. and Li, H. and Zhang, J.",
+  title   = "Object detection model design for tiny road surface damage",
+  journal = "Scientific Reports",
+  volume  = "15",
+  number  = "1",
+  pages   = "11032",
+  year    = "2025",
+  doi     = "10.1038/s41598-025-95502-z"
+}
+
+%% verificado 2026-12-07 (registro editorial Wiley: cinco autores en este orden,
+%% 2024, volumen 11, numero 4, pp. 846--862; texto y Tabla 2 sobre RDD2022).
+%% Fuente primaria para las cifras de RDD2022, distinta del articulo del reto.
+%% https://rmets.onlinelibrary.wiley.com/doi/10.1002/gdj3.260
+@article{Arya_2024_RDD2022,
+  author  = "Arya, D. and Maeda, H. and Ghosh, S. K. and Toshniwal, D. and Sekimoto, Y.",
+  title   = "{RDD2022}: A multi-national image dataset for automatic road damage detection",
+  journal = "Geoscience Data Journal",
+  volume  = "11",
+  number  = "4",
+  pages   = "846--862",
+  year    = "2024",
+  doi     = "10.1002/gdj3.260"
+}
